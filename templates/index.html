@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangkok EraVision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <!-- ใส่รูป logo ตรงนี้ -->
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Bangkok EraVision" class="logo-img">
+            </div>
+            <nav>
+                <a href="#">Home</a>
+                <a href="#">Map</a>
+                <a href="#">About Us</a>
+                <span class="lang">ENG ▼</span>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h1 class="hero-title">What is Bangkok EraVision?</h1>
+            <div class="hero-content">
+                <div class="hero-image-placeholder">
+                    <!-- ใส่รูปภาพตัวอย่างตรงนี้ -->
+                    <img src="{{ url_for('static', filename='hero-image.jpg') }}" alt="Bangkok 1960s" class="hero-img">
+                </div>
+                <div class="hero-text">
+                    <p>Bangkok EraVision is a website that takes you back to Phra Nakhon in the 1960s through a fresh perspective using city simulation technology...</p>
+                    <a href="#" class="read-more">Read more at About Us →</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="ornament-divider">
+            <span class="line"></span>
+            <span class="ornament">⚜</span>
+            <span class="line"></span>
+        </div>
+
+        <section class="interaction-area">
+            <form id="uploadForm">
+                <div class="dashed-box">
+                    
+                    <div class="input-group">
+                        <label for="locationSelect">Choose a location</label>
+                        <select name="location" id="locationSelect" required>
+                            <option value="" disabled selected></option>
+                            {% for loc in locations %}
+                            <option value="{{ loc }}">{{ loc }}</option>
+                            {% endfor %}
+                        </select>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+
+                    <hr class="thin-line">
+
+                    <div class="input-group file-group">
+                        <label>Upload your Photo</label>
+                        <label for="fileInput" class="camera-icon">📷</label>
+                        <input type="file" name="image" id="fileInput" accept="image/*" required hidden>
+                    </div>
+                    
+                    <hr class="thin-line">
+
+                    <div class="upload-center" id="dropZone">
+                        <div id="previewContainer">
+                            <span class="upload-arrow">⬆</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="generate-btn">Generate</button>
+            </form>
+        </section>
+    </div>
+
+    <div id="loadingOverlay" class="overlay hidden">
+        <div class="loader">Loading...</div>
+    </div>
+
+    <div id="resultModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-body">
+                <img id="resultImage" src="" alt="Generated 1960s Image">
+                <div class="modal-desc">
+                    <h3 id="modalLocationName">Location Name</h3>
+                    <p id="modalDescription">Description of the place in 1960s...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
